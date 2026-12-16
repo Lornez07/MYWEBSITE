@@ -6,8 +6,10 @@
   -webkit-font-smoothing: antialiased;
   --navy: #071426;
   --midnight: #0b1930;
-  --blue: #4d8dff;
-  --white: #fff;
+  --blue: #466b94;
+  --blue-soft: #9bb2cc;
+  --gold: #c8ad73;
+  --white: #f5f3ee;
   --muted: #aab6c8;
   --line: rgba(170, 182, 200, 0.15);
   --hero-parallax: 0px;
@@ -48,7 +50,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #8bb4ff;
+  outline: 2px solid var(--blue-soft);
   outline-offset: 4px;
 }
 
@@ -85,7 +87,7 @@ summary:focus-visible {
   bottom: -1px;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, #4d8dff, #a9c8ff);
+  background: linear-gradient(90deg, var(--blue), var(--blue-soft));
   content: '';
   transform: scaleX(var(--scroll-progress));
   transform-origin: left center;
@@ -114,9 +116,9 @@ summary:focus-visible {
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid rgba(77, 141, 255, 0.7);
+  border: 1px solid rgba(70, 107, 148, 0.7);
   border-radius: 50%;
-  color: #a9c8ff;
+  color: var(--blue-soft);
   font-family: 'DM Sans', sans-serif;
   font-size: 0.65rem;
   letter-spacing: -0.06em;
@@ -163,7 +165,7 @@ summary:focus-visible {
 
 .site-nav .nav-contact {
   padding: 10px 16px;
-  border: 1px solid rgba(77, 141, 255, 0.55);
+  border: 1px solid rgba(70, 107, 148, 0.55);
   border-radius: 5px;
   color: var(--white);
 }
@@ -174,7 +176,7 @@ summary:focus-visible {
 
 .site-nav .nav-contact:hover {
   border-color: var(--blue);
-  background: rgba(77, 141, 255, 0.12);
+  background: rgba(70, 107, 148, 0.12);
 }
 
 .menu-toggle {
@@ -207,6 +209,29 @@ summary:focus-visible {
   overflow: hidden;
 }
 
+.hero-photo::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      var(--navy),
+      transparent 22%,
+      transparent 78%,
+      var(--navy)
+    ),
+    linear-gradient(
+      90deg,
+      var(--navy),
+      transparent 18%,
+      transparent 82%,
+      var(--navy)
+    );
+  content: '';
+  pointer-events: none;
+}
+
 .hero-photo img {
   display: block;
   width: 100%;
@@ -234,7 +259,7 @@ summary:focus-visible {
 .hero-eyebrow,
 .section-eyebrow {
   margin: 0 0 24px;
-  color: #a9c8ff;
+  color: var(--gold);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -251,7 +276,7 @@ summary:focus-visible {
 .hero-eyebrow span {
   width: 22px;
   height: 1px;
-  background: var(--blue);
+  background: var(--gold);
 }
 
 h1,
@@ -329,8 +354,8 @@ h1 {
 }
 
 .button-primary:hover {
-  border-color: #76a6ff;
-  background: #3678ee;
+  border-color: #6f8eae;
+  background: #385a7f;
 }
 
 .button-quiet {
@@ -371,7 +396,7 @@ h1 {
   left: 0;
   width: 1px;
   height: 50%;
-  background: #a9c8ff;
+  background: var(--blue-soft);
   animation: scroll-pulse 1.8s ease-in-out infinite;
   content: '';
 }
@@ -508,7 +533,7 @@ h2 {
 .skill-index {
   display: block;
   margin-bottom: 29px;
-  color: #7eaaff;
+  color: var(--blue-soft);
   font-size: 0.65rem;
   font-variant-numeric: tabular-nums;
 }
@@ -595,7 +620,7 @@ h2 {
 
 .project-type {
   margin-bottom: 11px;
-  color: #91b5f6;
+  color: var(--blue-soft);
   font-size: 0.64rem;
   font-weight: 600;
 }
@@ -639,7 +664,7 @@ h2 {
 .project-more summary {
   width: fit-content;
   padding: 14px 0 0;
-  color: #b5cefa;
+  color: var(--blue-soft);
   cursor: pointer;
   font-size: 0.68rem;
   font-weight: 600;
@@ -690,7 +715,7 @@ h2 {
 }
 
 .project-action span {
-  color: #8fb5ff;
+  color: var(--blue-soft);
   transition: transform 180ms ease;
 }
 
@@ -761,7 +786,7 @@ h2 {
   left: -4px;
   width: 7px;
   height: 7px;
-  border: 1px solid #8fb5ff;
+  border: 1px solid var(--blue-soft);
   border-radius: 50%;
   background: var(--midnight);
   content: '';
@@ -772,12 +797,12 @@ h2 {
 
 .timeline-item.is-visible::before {
   background: var(--blue);
-  box-shadow: 0 0 12px rgba(77, 141, 255, 0.55);
+  box-shadow: 0 0 12px rgba(70, 107, 148, 0.55);
 }
 
 .timeline-date {
   margin: 3px 0 0;
-  color: #92b6f6;
+  color: var(--blue-soft);
   font-size: 0.68rem;
   line-height: 1.55;
 }
@@ -807,9 +832,9 @@ h2 {
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  color: #a9c5f5;
+  color: var(--blue-soft);
   font-size: 0.72rem;
-  text-decoration-color: rgba(169, 197, 245, 0.45);
+  text-decoration-color: rgba(155, 178, 204, 0.45);
   text-underline-offset: 4px;
   transition:
     color 180ms ease,
@@ -823,7 +848,7 @@ h2 {
 
 .certificate-preview:focus-visible {
   border-radius: 2px;
-  outline: 2px solid #8fb5ff;
+  outline: 2px solid var(--blue-soft);
   outline-offset: 4px;
 }
 
@@ -838,10 +863,10 @@ h2 {
   align-items: center;
   gap: 70px;
   padding: 58px 64px;
-  border: 1px solid rgba(77, 141, 255, 0.28);
+  border: 1px solid rgba(70, 107, 148, 0.28);
   border-radius: 5px;
   background:
-    linear-gradient(110deg, rgba(77, 141, 255, 0.08), transparent 55%),
+    linear-gradient(110deg, rgba(70, 107, 148, 0.08), transparent 55%),
     var(--midnight);
 }
 
@@ -885,7 +910,7 @@ h2 {
 }
 
 .external-mark {
-  color: #91b5f6;
+  color: var(--blue-soft);
 }
 
 .site-footer {
@@ -1446,7 +1471,7 @@ h2 {
 
 .section-eyebrow {
   margin-bottom: 18px;
-  color: #8fb5ff;
+  color: var(--gold);
   text-transform: none;
 }
 
@@ -1499,7 +1524,7 @@ h2 {
 .skill-index {
   grid-row: span 3;
   margin: 3px 0 0;
-  color: #80aaff;
+  color: var(--blue-soft);
   font-family: 'DM Mono', monospace;
 }
 
@@ -1668,8 +1693,8 @@ h2 {
 }
 
 .workspace-project.is-active {
-  border-left-color: #75a5ff;
-  background: rgba(77, 141, 255, 0.12);
+  border-left-color: var(--blue-soft);
+  background: rgba(70, 107, 148, 0.12);
   color: #fff;
 }
 
@@ -1678,7 +1703,7 @@ h2 {
   width: 18px;
   height: 18px;
   place-items: center;
-  color: #8fb5ff;
+  color: var(--blue-soft);
   font-family: 'DM Mono', monospace;
   font-size: 0.56rem;
 }
@@ -1910,7 +1935,7 @@ h2 {
 
 .project-workspace .project-type {
   margin-bottom: 13px;
-  color: #8fb5ff;
+  color: var(--blue-soft);
   font-size: 0.56rem;
   text-transform: uppercase;
 }
@@ -2737,7 +2762,7 @@ h2 {
 }
 
 .experience-layout .section-eyebrow {
-  color: #8fb5ff;
+  color: var(--gold);
 }
 
 .timeline {
@@ -2762,7 +2787,7 @@ h2 {
   border: 1px solid rgba(130, 157, 196, 0.2);
   border-radius: 0;
   background:
-    linear-gradient(110deg, rgba(77, 141, 255, 0.07), transparent 58%),
+    linear-gradient(110deg, rgba(70, 107, 148, 0.07), transparent 58%),
     #091626;
 }
 
@@ -2871,6 +2896,24 @@ h2 {
   .site-header,
   .site-header.is-scrolled {
     min-height: 66px;
+  }
+
+  .hero-photo::after {
+    background:
+      linear-gradient(
+        180deg,
+        var(--navy),
+        transparent 18%,
+        transparent 62%,
+        var(--navy)
+      ),
+      linear-gradient(
+        90deg,
+        var(--navy),
+        transparent 18%,
+        transparent 82%,
+        var(--navy)
+      );
   }
 
   .hero-session {
